@@ -24,7 +24,14 @@
   environment = {
     systemPackages = with pkgs; [
       kdePackages.partitionmanager
+      tpm2-tools
     ];
+  };
+
+  security.tpm2 = {
+    enable = true;
+    pkcs11.enable = true;
+    tctiEnvironment.enable = true;
   };
 
   # Bootloader.

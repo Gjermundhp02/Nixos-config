@@ -19,7 +19,10 @@
         content = {
           type = "luks";
           name = "cryptroot";
-          settings.allowDiscards = true;
+          settings = {
+            allowDiscards = true;
+            crypttabExtraOpts = ["tpm2-device=auto"];
+          };
           content = {
             type = "filesystem";
             format = "ext4";
