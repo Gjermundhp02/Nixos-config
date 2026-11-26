@@ -47,7 +47,20 @@
       home-manager
       nixd
       alejandra
+      clamav
     ];
+  };
+
+  services.clamav = {
+    daemon.enable = true;
+    clamonacc.enable = true;
+    updater.enable = true;
+
+    daemon.settings = {
+      OnAccessIncludePath = "/home/${username}/downloads";
+      OnAccessExcludePath = "/run/media";
+      OnAccessPrevention = true;
+    };
   };
 
   # Select internationalisation properties.

@@ -17,6 +17,9 @@
       url = "github:/asus-linux-drivers/asus-numberpad-driver/v6.9.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    disko.url = "github:nix-community/disko";
+    disko.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = {
@@ -24,6 +27,7 @@
     nixpkgs,
     home-manager,
     asus-numberpad-driver,
+    disko,
     ...
   } @ inputs: let
     inherit (self) outputs;
@@ -89,6 +93,8 @@
           specialArgs = {inherit inputs outputs username hostname;};
           modules = [
             ./hosts/workstation/nixos/configuration.nix
+            disko.nixosModules.disko
+            ./hosts/workstation/nixos/disko.nix
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;

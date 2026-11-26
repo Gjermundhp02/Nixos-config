@@ -19,10 +19,7 @@
       "broadcom-sta" # aka “wl”
     ];
 
-  fileSystems."/" =
-    { device = "/dev/disk/by-uuid/ba2a615d-7d42-475c-91c4-1f0db1fe7c96";
-      fsType = "ext4";
-    };
+  # fileSystems."/" is declared by disko.nix (LUKS-encrypted root).
 
   fileSystems."/boot" =
     { device = "/dev/disk/by-uuid/4B5E-8531";

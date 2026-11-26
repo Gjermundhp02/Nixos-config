@@ -53,7 +53,7 @@
       clamav
     ];
   };
-  services.clamav.daemon.enable = true;
+  
   services.dbus.packages = [pkgs.gcr];
   services.pcscd.enable = true;
   programs.gnupg.agent = {
