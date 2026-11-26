@@ -34,6 +34,7 @@
       zoom-us
       vlc
       firefox
+      freecad
     ];
   };
 
