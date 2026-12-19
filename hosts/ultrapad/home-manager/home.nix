@@ -56,11 +56,5 @@
     };
   };
 
-  services = {
-    remmina = {
-      enable = true;
-    };
-  };
-
   home.stateVersion = "23.11"; # Please read the comment before changing.
 }

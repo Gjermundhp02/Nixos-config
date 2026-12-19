@@ -30,6 +30,9 @@
     "xe.force_probe=7d55"
     "xe.enable_psr=0" # Disables Panel Self Refresh (fixes pipe calculation errors)
     "xe.enable_panel_replay=0"
+    "nvme_core.default_ps_max_latency_us=0" # Disables NVMe APST deep power states - fixes a lost completion interrupt (Intel VMD) that stalled the root mount for ~30s on every boot
+    "nvme_core.io_timeout=5" # Safety net: cap any future NVMe completion stall at 5s instead of the 30s default
+    "pcie_aspm=off" # Disables PCIe link power management - the other known trigger for the VMD/NVMe lost-completion-interrupt bug
   ];
 
   # Ensure you are running a modern kernel where the 'xe' driver is highly stable
@@ -55,11 +58,6 @@
   };
   services.clamav.daemon.enable = true;
   services.dbus.packages = [pkgs.gcr];
-  services.pcscd.enable = true;
-  programs.gnupg.agent = {
-    enable = true;
-    enableSSHSupport = true;
-  };
 
   fileSystems."/shared" = {
     # TODO: Change to exFAT
@@ -69,12 +67,14 @@
   };
 
   virtualisation.docker = {
-    enable = true;
+    enable = false; # Rootless only - having both running was an unintentional duplicate daemon
     rootless = {
       enable = true;
       setSocketVariable = true;
     };
   };
+
+  systemd.services."NetworkManager-wait-online".enable = false;
 
   networking.networkmanager.enable = true;
   networking.networkmanager.plugins = [pkgs.networkmanager-openconnect];
@@ -116,6 +116,15 @@
             package = pkgs.kdePackages.kwallet-pam;
           };
         };
+
+        # Face unlock is "sufficient" so a successful match skips pam_unix entirely,
+        # which also skips the pam_unix step pam_kwallet5 relies on to capture the
+        # login password and auto-unlock the default KDE wallet. Disable howdy just
+        # for the SDDM login path (so the wallet unlocks automatically at session
+        # start) while leaving it enabled everywhere else, e.g. the "kde"
+        # screen-locker service, where the wallet is already unlocked and fast
+        # face unlock has no downside.
+        login.howdy.enable = false;
       };
     };
   };
