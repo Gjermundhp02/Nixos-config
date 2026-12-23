@@ -40,6 +40,8 @@
   };
   hardware.logitech.wireless.enable = true;
 
+  programs.captive-browser.enable = true;
+
   services.tailscale.enable = true;
 
   environment = {

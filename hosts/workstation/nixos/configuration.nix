@@ -66,6 +66,8 @@
   networking.networkmanager.enable = true;
   networking.networkmanager.plugins = [pkgs.networkmanager-openconnect];
 
+  programs.captive-browser.interface = "enp5s0";
+
   # Enable bluetooth
   hardware.bluetooth.enable = true;
 

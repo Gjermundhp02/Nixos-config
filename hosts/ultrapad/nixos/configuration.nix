@@ -81,6 +81,8 @@
 
   systemd.services."NetworkManager-wait-online".enable = false;
 
+  programs.captive-browser.interface = "wlo1";
+
   networking.networkmanager.enable = true;
   networking.networkmanager.plugins = [pkgs.networkmanager-openconnect];
 
