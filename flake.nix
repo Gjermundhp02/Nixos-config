@@ -80,6 +80,7 @@
               };
             }
             asus-numberpad-driver.nixosModules.default
+            {nixpkgs.overlays = [asus-numberpad-driver.overlays.default];}
           ];
         };
       ${workstation} = let
