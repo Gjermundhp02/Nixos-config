@@ -98,14 +98,6 @@
   # Enable the X11 windowing system.
   services.xserver.enable = true;
 
-  # OBS shit
-  hardware.opengl = {
-    enable = true;
-    extraPackages = with pkgs; [
-      intel-media-driver # new Intel iHD VAAPI driver (required)
-    ];
-  };
-
   services.howdy.enable = true;
   services.linux-enable-ir-emitter.enable = true;
   services.howdy.control = "sufficient";

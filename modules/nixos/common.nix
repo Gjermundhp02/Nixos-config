@@ -61,10 +61,30 @@
   };
 
   networking.hostName = hostname;
+  networking = {
+    nameservers = [ "127.0.0.1" "::1" ];
+    # If using NetworkManager:
+    networkmanager.dns = "none";
+  };
 
   time.timeZone = "Europe/Oslo";
 
   services.pcscd.enable = true;
+
+  services.dnscrypt-proxy = {
+    enable = true;
+    # defaults from
+    # https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/example-dnscrypt-proxy.toml
+    upstreamDefaults = true;
+    settings = {
+      ipv6_servers = true;
+      block_ipv6 = false;
+      require_dnssec = true;
+      require_nolog = false;
+      require_nofilter = true;
+    };
+  };
+
 
   users.users = {
     ${username} = let
