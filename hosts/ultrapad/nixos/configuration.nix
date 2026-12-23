@@ -74,6 +74,11 @@
     };
   };
 
+  # The upstream module only excludes root, so the rootless docker user
+  # service also tries (and fails) to start for the sddm greeter's own
+  # session, which has no /etc/subuid entry. Restrict it to the real user.
+  systemd.user.services.docker.unitConfig.ConditionUser = lib.mkForce username;
+
   systemd.services."NetworkManager-wait-online".enable = false;
 
   networking.networkmanager.enable = true;
@@ -81,6 +86,12 @@
 
   # Enable bluetooth
   hardware.bluetooth.enable = true;
+  # Headset (Sennheiser MOMENTUM 4) multi-profile reconnects were racing and
+  # failing with "Device or resource busy" - back off and retry instead.
+  hardware.bluetooth.settings.Policy = {
+    ReconnectAttempts = 7;
+    ReconnectIntervals = "1,2,4,8,16,32,64";
+  };
 
   hardware.enableAllFirmware = true;
 
@@ -129,17 +140,13 @@
     };
   };
 
-  services.asus-numberpad-driver = {
+  hardware.asus-numberpad-driver = {
     enable = true;
     layout = "up5401ea";
     wayland = true;
     runtimeDir = "/run/user/1000/";
     waylandDisplay = "wayland-0";
     ignoreWaylandDisplayEnv = false;
-    config = {
-      # e.g. "activation_time" = "0.5";
-      # More Configuration Options
-    };
   };
 
   environment.sessionVariables.NIXOS_OZONE_WL = "1";

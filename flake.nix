@@ -14,7 +14,7 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     asus-numberpad-driver = {
-      url = "github:/asus-linux-drivers/asus-numberpad-driver/v6.9.2";
+      url = "github:/asus-linux-drivers/asus-numberpad-driver/v7.3.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
